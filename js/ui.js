@@ -28,7 +28,6 @@ window.DT = window.DT || {};
     callar: 'M4 9.5v5h4l5 4v-13l-5 4zM17 9.5l5 5M22 9.5l-5 5',
     ojo: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z',
     mas: 'M12 5v14M5 12h14',
-    menos: 'M5 12h14',
     cerrar: 'M6 6l12 12M18 6L6 18',
     listo: 'M5 12.5l4.5 4.5L19 7.5',
     sigue: 'M9 5l7 7-7 7',
@@ -81,7 +80,7 @@ window.DT = window.DT || {};
       d.addEventListener('close', () => { d.remove(); resolver(valor); });
       document.body.appendChild(d);
       d.showModal();
-      const foco = d.querySelector('[data-foco]') || d.querySelector('.dialogo-botones .btn:last-child');
+      const foco = d.querySelector('.dialogo-botones .btn:last-child');
       if (foco) foco.focus();
     });
   }

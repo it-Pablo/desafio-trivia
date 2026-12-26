@@ -24,7 +24,7 @@ También funciona sin internet: descargá el proyecto (botón verde **Code** →
 4. El turno pasa al equipo siguiente, siempre en el mismo orden.
 5. Al terminar las tarjetas, o cuando pulses **Finalizar juego**, aparece el podio.
 
-Durante la partida podés pausar el tiempo, sumar 10 segundos, revelar la respuesta y corregir puntajes. Los botones `+` y `−` de cada equipo ajustan de a poco. Si tocás el puntaje, podés escribir otro.
+Durante la partida podés pausar el tiempo, sumar 10 segundos y revelar la respuesta. Los puntos se ganan únicamente respondiendo preguntas: no se pueden cargar a mano.
 
 ### Robo de puntos
 

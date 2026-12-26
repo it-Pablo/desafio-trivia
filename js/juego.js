@@ -33,7 +33,6 @@ window.DT = window.DT || {};
       turno: 0,
       terminada: false
     };
-    P.paso = pasoDeAjuste(P.niveles.map((n) => n.valor));
     document.title = P.titulo;
     DT.quitarAviso();
     DT.app.irAlJuego();
@@ -49,12 +48,6 @@ window.DT = window.DT || {};
     P.terminada = false;
     armarMarco();
     empezarTurno();
-  }
-
-  /* Paso de los botones + y −: el mayor que permite llegar a cualquier puntaje posible. */
-  function pasoDeAjuste(valores) {
-    const mcd = (a, b) => (b ? mcd(b, a % b) : a);
-    return valores.concat(valores.map(DT.puntajeRobo)).reduce(mcd);
   }
 
   const equipoEnTurno = () => P.equipos[P.turno];
@@ -78,34 +71,13 @@ window.DT = window.DT || {};
     barra.replaceChildren(...P.equipos.map((e, i) => h('div', {
       class: 'marcador' + (i === P.turno ? ' en-turno' : ''), style: { '--color': e.color, '--sobre': DT.textoSobre(e.color) }
     },
-    boton('', () => sumar(i, -P.paso), { icono: 'menos', clase: 'btn-ajuste', etiqueta: `Restar ${P.paso} a ${e.nombre}`, titulo: '−' + P.paso }),
-    h('button', { type: 'button', class: 'marcador-datos', title: 'Escribir otro puntaje', onclick: () => editarPuntaje(i) },
-      h('span', { class: 'marcador-nombre' }, e.nombre), h('span', { class: 'marcador-puntos' }, String(e.puntos))),
-    boton('', () => sumar(i, P.paso), { icono: 'mas', clase: 'btn-ajuste', etiqueta: `Sumar ${P.paso} a ${e.nombre}`, titulo: '+' + P.paso }))));
+    h('span', { class: 'marcador-nombre' }, e.nombre),
+    h('span', { class: 'marcador-puntos' }, String(e.puntos)))));
   }
 
   function sumar(i, puntos) {
     P.equipos[i].puntos += puntos;
     dibujarBarra();
-  }
-
-  async function editarPuntaje(i) {
-    const e = P.equipos[i];
-    const campo = h('input', { type: 'number', step: 1, value: e.puntos, 'data-foco': true });
-    const seguir = congelar();
-    const promesa = DT.dialogo({
-      titulo: 'Puntaje de ' + e.nombre,
-      cuerpo: h('label', { class: 'campo' }, 'Puntos', campo),
-      botones: [{ texto: 'Cancelar', valor: null }, { texto: 'Guardar', valor: true, clase: 'btn-primario' }]
-    });
-    campo.select();
-    campo.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter') { ev.preventDefault(); campo.closest('dialog').querySelector('.btn-primario').click(); }
-    });
-    const ok = await promesa;
-    const v = Math.round(Number(campo.value));
-    if (ok && campo.value !== '' && Number.isFinite(v)) { e.puntos = v; dibujarBarra(); }
-    seguir();
   }
 
   /* Detiene el cronómetro mientras hay un diálogo abierto y devuelve cómo reanudarlo. */
