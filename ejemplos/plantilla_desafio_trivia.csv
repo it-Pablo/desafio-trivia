@@ -1,0 +1,7 @@
+﻿categoria;puntaje;pregunta;opcion_a;opcion_b;opcion_c;opcion_d;correcta;explicacion
+Naturaleza;100;Los murciélagos son mamíferos.;Verdadero;Falso;;;A;Son los únicos mamíferos capaces de volar.
+Naturaleza;200;¿Qué gas absorben las plantas durante la fotosíntesis?;Oxígeno;Dióxido de carbono;Nitrógeno;Helio;B;"A cambio, liberan oxígeno."
+Naturaleza;300;¿Cuál de estos animales es un anfibio?;Lagartija;Rana;Tortuga;;Rana;
+Lengua;100;"¿Qué palabra es un sinónimo de ""veloz""?";Lento;Pesado;Rápido;Alto;3;
+Lengua;200;La palabra «ñandú» lleva tilde porque es aguda y termina en vocal.;Verdadero;Falso;;;Verdadero;"Las agudas llevan tilde si terminan en n, s o vocal."
+Lengua;300;"¿Qué tipo de palabra es ""rápidamente""?";Adjetivo;Sustantivo;Verbo;Adverbio;D;"Muchos adverbios de modo terminan en -mente; por ejemplo: lentamente, fácilmente."
